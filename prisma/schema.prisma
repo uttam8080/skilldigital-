@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  FAILED
+  REFUNDED
+}
+
+enum AccessStatus {
+  ACTIVE
+  REVOKED
+}
+
+model User {
+  id           String          @id @default(cuid())
+  name         String
+  email        String          @unique
+  passwordHash String          @map("password_hash")
+  role         UserRole        @default(USER)
+  createdAt    DateTime        @default(now()) @map("created_at")
+
+  payments      Payment[]
+  accessRecords UserAccess[]
+  watchProgress WatchProgress[]
+
+  @@index([email])
+  @@map("users")
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String   @unique
+  description String
+  thumbnail   String?
+  badge       String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  videos Video[]
+
+  @@index([slug])
+  @@map("categories")
+}
+
+model Video {
+  id            String   @id @default(cuid())
+  categoryId    String   @map("category_id")
+  title         String
+  description   String
+  thumbnail     String?
+  secureVideoId String   @map("secure_video_id")
+  duration      String
+  level         String   @default("Beginner")
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  category      Category        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  watchProgress WatchProgress[]
+
+  @@index([categoryId])
+  @@index([createdAt])
+  @@map("videos")
+}
+
+model Payment {
+  id                String        @id @default(cuid())
+  userId            String        @map("user_id")
+  amount            Int
+  currency          String        @default("INR")
+  razorpayOrderId   String        @unique @map("razorpay_order_id")
+  razorpayPaymentId String?       @unique @map("razorpay_payment_id")
+  razorpaySignature String?       @map("razorpay_signature")
+  paymentStatus     PaymentStatus @default(PENDING) @map("payment_status")
+  createdAt         DateTime      @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([paymentStatus])
+  @@map("payments")
+}
+
+model UserAccess {
+  id         String       @id @default(cuid())
+  userId     String       @map("user_id")
+  accessType String       @default("COMPLETE_LIBRARY") @map("access_type")
+  status     AccessStatus @default(ACTIVE)
+  grantedAt  DateTime     @default(now()) @map("granted_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, accessType])
+  @@index([userId])
+  @@index([status])
+  @@map("user_access")
+}
+
+model WatchProgress {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  videoId         String   @map("video_id")
+  progressSeconds Int      @default(0) @map("progress_seconds")
+  completed       Boolean  @default(false)
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+  @@index([userId])
+  @@index([videoId])
+  @@map("watch_progress")
+}
