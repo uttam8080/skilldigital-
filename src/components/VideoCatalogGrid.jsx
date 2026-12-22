@@ -1,9 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
-import { FULL_COURSE_CATALOG } from "@/data/landingData";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { COURSE_GROUPS, FULL_COURSE_CATALOG } from "@/data/landingData";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const GROUP_ACCENTS = {
   "AI & Automation": "text-violet-700 bg-violet-50 border-violet-200",
@@ -15,18 +19,66 @@ const GROUP_ACCENTS = {
 };
 
 export default function VideoCatalogGrid() {
-  const [searchQuery, setSearchQuery] = useState("");
+  const gridRef = useRef(null);
+  const [activeGroup, setActiveGroup] = useState(COURSE_GROUPS[0]);
+  const [showAll, setShowAll] = useState(false);
 
-  const filteredCourses = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return FULL_COURSE_CATALOG;
-    return FULL_COURSE_CATALOG.filter(
-      (course) =>
-        course.title.toLowerCase().includes(q) ||
-        course.description.toLowerCase().includes(q) ||
-        course.group.toLowerCase().includes(q)
-    );
-  }, [searchQuery]);
+  const visibleCourses = useMemo(
+    () =>
+      showAll
+        ? FULL_COURSE_CATALOG
+        : FULL_COURSE_CATALOG.filter((course) => course.group === activeGroup),
+    [activeGroup, showAll]
+  );
+
+  // Scroll-triggered staggered card animation via GSAP ScrollTrigger
+  useEffect(() => {
+    const prefersReduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    )?.matches;
+    if (prefersReduced || !gridRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".catalog-scroll-card");
+      if (!cards.length) return;
+
+      gsap.fromTo(
+        cards,
+        {
+          y: 44,
+          opacity: 0,
+          scale: 0.94,
+          rotateX: 8,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          rotateX: 0,
+          duration: 0.65,
+          stagger: { amount: 0.32, from: "start" },
+          ease: "power3.out",
+          transformOrigin: "center bottom",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [activeGroup, showAll]);
+
+  const groupCounts = useMemo(() => {
+    const map = {};
+    for (const g of COURSE_GROUPS) {
+      map[g] = FULL_COURSE_CATALOG.filter((c) => c.group === g).length;
+    }
+    return map;
+  }, []);
 
   return (
     <section id="video-catalog" className="relative py-20 sm:py-24">
@@ -43,68 +95,122 @@ export default function VideoCatalogGrid() {
             Full Course <span className="gradient-text">Catalog</span>
           </h2>
           <p className="mt-3 text-sm text-slate-600 sm:text-base">
-            Explore all {FULL_COURSE_CATALOG.length} courses included inside Digiminds &mdash;
-            from AI &amp; Paid Ads to Copywriting, E-commerce, and Business Automation.
+            All {FULL_COURSE_CATALOG.length} Digiminds courses organized cleanly by category.
+            Select a tab to browse each collection.
           </p>
         </motion.div>
 
-        {/* Courses Grid */}
-        {filteredCourses.length > 0 ? (
-          <motion.div
-            layout
-            className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredCourses.map((course, idx) => {
+        {/* Compact Animated Category Tab Bar */}
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-2">
+          {COURSE_GROUPS.map((group) => {
+            const isActive = !showAll && activeGroup === group;
+            return (
+              <button
+                key={group}
+                type="button"
+                onClick={() => {
+                  setShowAll(false);
+                  setActiveGroup(group);
+                }}
+                className={`relative rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                  isActive
+                    ? "text-white"
+                    : "border border-slate-300/90 bg-white text-slate-700 hover:border-indigo-400 hover:text-indigo-700"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="catalog-active-tab"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 shadow-glow"
+                  />
+                )}
+                <span className="relative z-10">
+                  {group}{" "}
+                  <span className={isActive ? "text-cyan-100" : "text-slate-400"}>
+                    ({groupCounts[group]})
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Compact Animated Grid (only active category shown by default!) */}
+        <div ref={gridRef} style={{ perspective: "900px" }}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={showAll ? "all-courses" : activeGroup}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {visibleCourses.map((course, idx) => {
                 const badgeStyle =
                   GROUP_ACCENTS[course.group] ||
                   "text-indigo-700 bg-indigo-50 border-indigo-200";
                 return (
-                  <motion.div
+                  <div
                     key={course.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }}
-                    transition={{ duration: 0.22 }}
-                    className="glass-card glass-card-hover flex h-full flex-col rounded-2xl p-5"
+                    className="catalog-scroll-card group glass-card glass-card-hover flex h-full flex-col overflow-hidden rounded-2xl"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${badgeStyle}`}
-                      >
-                        {course.group}
-                      </span>
-                      <span className="text-[11px] font-semibold tabular-nums text-slate-400">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-base leading-snug text-slate-900">
+                  {/* Thumbnail */}
+                  <div className="relative h-36 w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={course.image}
+                      alt={course.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
+                    <span
+                      className={`absolute left-3 top-3 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider shadow-sm backdrop-blur-md ${badgeStyle}`}
+                    >
+                      {course.group}
+                    </span>
+                    <span className="absolute bottom-2.5 right-3 rounded-md bg-black/55 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-white backdrop-blur-sm">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  {/* Body */}
+                  <div className="flex flex-1 flex-col p-4">
+                    <h3 className="font-display text-base leading-snug text-slate-900">
                       {course.title}
                     </h3>
-                    <p className="mt-2 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                    <p className="mt-1.5 flex-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
                       {course.description}
                     </p>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <div className="mt-12 flex flex-col items-center justify-center rounded-2xl border border-indigo-100 bg-white/80 py-12 text-center">
-            <Sparkles className="h-6 w-6 text-indigo-400" />
-            <p className="mt-3 text-sm font-medium text-slate-700">
-              No courses matched &ldquo;{searchQuery}&rdquo;.
-            </p>
-            <button
-              type="button"
-              onClick={() => setSearchQuery("")}
-              className="mt-3 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
-            >
-              Clear search
-            </button>
-          </div>
-        )}
+                  </div>
+                </div>
+              );
+            })}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* Optional Expand / Collapse All 36 Courses Toggle */}
+        <div className="mt-9 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-white px-5 py-2.5 text-xs font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-400 hover:bg-indigo-50"
+          >
+            {showAll ? (
+              <>
+                Show Compact View
+                <ChevronUp className="h-4 w-4" />
+              </>
+            ) : (
+              <>
+                View All {FULL_COURSE_CATALOG.length} Courses
+                <ChevronDown className="h-4 w-4" />
+              </>
+            )}
+          </button>
+        </div>
       </div>
     </section>
   );

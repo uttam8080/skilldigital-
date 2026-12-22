@@ -303,7 +303,7 @@ export const SAMPLE_VIDEOS = [
     duration: "14:20",
     level: "Beginner",
     gradient: "from-violet-600/40 via-indigo-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/AI%20%26%20Chatbots_%20Build%20Smarter%20Futures.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
   },
   {
@@ -316,7 +316,7 @@ export const SAMPLE_VIDEOS = [
     duration: "18:45",
     level: "Intermediate",
     gradient: "from-purple-600/35 via-blue-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/AI-Powered%20Ad%20Creative%20Studio.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
   },
   {
@@ -329,7 +329,7 @@ export const SAMPLE_VIDEOS = [
     duration: "16:35",
     level: "Beginner",
     gradient: "from-blue-600/35 via-indigo-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1557838923-2985c318be48?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/Facebook%20Ads_%20Reach%2C%20Engage%2C%20Grow.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
   },
   {
@@ -342,7 +342,7 @@ export const SAMPLE_VIDEOS = [
     duration: "19:10",
     level: "Intermediate",
     gradient: "from-cyan-600/30 via-blue-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/Google%20Ads%20%26%20YouTube%20Growth%20Dashboard.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
   },
   {
@@ -355,7 +355,7 @@ export const SAMPLE_VIDEOS = [
     duration: "19:05",
     level: "Beginner",
     gradient: "from-cyan-500/35 via-blue-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/SEO%20Growth_%20Rank%20Higher%2C%20Get%20More%20Traffic.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
   },
   {
@@ -368,7 +368,7 @@ export const SAMPLE_VIDEOS = [
     duration: "15:40",
     level: "Intermediate",
     gradient: "from-fuchsia-500/30 via-violet-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/Google%20Ads%20and%20YouTube%20Growth%20Blueprint.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
   },
   {
@@ -381,7 +381,7 @@ export const SAMPLE_VIDEOS = [
     duration: "14:15",
     level: "Beginner",
     gradient: "from-pink-600/35 via-purple-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/TikTok%20Ads_%20Create%2C%20Promote%2C%20Grow.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
   },
   {
@@ -394,7 +394,7 @@ export const SAMPLE_VIDEOS = [
     duration: "13:50",
     level: "Intermediate",
     gradient: "from-sky-500/35 via-indigo-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/Email%20%26%20SMS%20Marketing%20Banner.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
   },
   {
@@ -407,7 +407,7 @@ export const SAMPLE_VIDEOS = [
     duration: "17:25",
     level: "Intermediate",
     gradient: "from-indigo-500/40 via-violet-600/25 to-slate-900",
-    thumbnail: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80&auto=format&fit=crop",
+    thumbnail: "/Business%20Automation%20Workflow%20Showcase.png",
     videoUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
   },
   {
@@ -507,52 +507,52 @@ export const COURSE_GROUPS = [
 
 export const FULL_COURSE_CATALOG = [
   // AI & Automation
-  { id: "ai-in-advertising-2027", title: "AI in Advertising 2027", group: "AI & Automation", description: "Next-generation AI targeting, creative testing, and campaign optimization strategies." },
-  { id: "business-automation", title: "Business Automation", group: "AI & Automation", description: "Streamline repetitive tasks, CRM updates, and workflows with smart automation." },
-  { id: "ai-driven-ad-creatives", title: "AI-Driven Ad Creatives", group: "AI & Automation", description: "Generate, iterate, and test high-converting ad concepts faster using AI tools." },
-  { id: "chatgpt-midjourney-masterclasses", title: "ChatGPT & Midjourney Masterclasses", group: "AI & Automation", description: "Practical prompting frameworks for copywriting, research, and visual creation." },
-  { id: "the-future-of-advertising", title: "The Future of Advertising", group: "AI & Automation", description: "Emerging ad formats, privacy-first attribution, and upcoming platform shifts." },
-  { id: "metaverse-web3", title: "The Metaverse & Web3.0", group: "AI & Automation", description: "Exploring immersive brand experiences, digital communities, and Web3 fundamentals." },
+  { id: "ai-in-advertising-2027", title: "AI in Advertising 2027", group: "AI & Automation", image: "/AI%20%26%20Chatbots_%20Build%20Smarter%20Futures.png", description: "Next-generation AI targeting, creative testing, and campaign optimization strategies." },
+  { id: "business-automation", title: "Business Automation", group: "AI & Automation", image: "/Business%20Automation%20Workflow%20Showcase.png", description: "Streamline repetitive tasks, CRM updates, and workflows with smart automation." },
+  { id: "ai-driven-ad-creatives", title: "AI-Driven Ad Creatives", group: "AI & Automation", image: "/AI-Powered%20Ad%20Creative%20Studio.png", description: "Generate, iterate, and test high-converting ad concepts faster using AI tools." },
+  { id: "chatgpt-midjourney-masterclasses", title: "ChatGPT & Midjourney Masterclasses", group: "AI & Automation", image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700&q=80&auto=format&fit=crop", description: "Practical prompting frameworks for copywriting, research, and visual creation." },
+  { id: "the-future-of-advertising", title: "The Future of Advertising", group: "AI & Automation", image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=700&q=80&auto=format&fit=crop", description: "Emerging ad formats, privacy-first attribution, and upcoming platform shifts." },
+  { id: "metaverse-web3", title: "The Metaverse & Web3.0", group: "AI & Automation", image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&q=80&auto=format&fit=crop", description: "Exploring immersive brand experiences, digital communities, and Web3 fundamentals." },
 
   // Paid Advertising
-  { id: "facebook-ads", title: "Facebook Ads", group: "Paid Advertising", description: "Campaign structure, audience targeting, scaling budgets, and Meta creative testing." },
-  { id: "google-ads-youtube", title: "Google Ads & YouTube", group: "Paid Advertising", description: "Search intent bidding, Performance Max basics, and high-retention YouTube ads." },
-  { id: "tiktok-ads", title: "TikTok Ads", group: "Paid Advertising", description: "Native short-form creative hooks, Spark Ads, and rapid testing on TikTok." },
-  { id: "linkedin-ads-organic", title: "LinkedIn Ads & Organic", group: "Paid Advertising", description: "B2B lead gen campaigns, decision-maker targeting, and thought-leadership growth." },
-  { id: "native-ads", title: "Native Ads", group: "Paid Advertising", description: "Scaling discovery feeds and editorial placements profitably across open web networks." },
-  { id: "media-buying", title: "Media Buying", group: "Paid Advertising", description: "Budget pacing, bidding frameworks, ROAS control, and cross-channel allocation." },
+  { id: "facebook-ads", title: "Facebook Ads", group: "Paid Advertising", image: "/Facebook%20Ads_%20Reach%2C%20Engage%2C%20Grow.png", description: "Campaign structure, audience targeting, scaling budgets, and Meta creative testing." },
+  { id: "google-ads-youtube", title: "Google Ads & YouTube", group: "Paid Advertising", image: "/Google%20Ads%20%26%20YouTube%20Growth%20Dashboard.png", description: "Search intent bidding, Performance Max basics, and high-retention YouTube ads." },
+  { id: "tiktok-ads", title: "TikTok Ads", group: "Paid Advertising", image: "/TikTok%20Ads_%20Create%2C%20Promote%2C%20Grow.png", description: "Native short-form creative hooks, Spark Ads, and rapid testing on TikTok." },
+  { id: "linkedin-ads-organic", title: "LinkedIn Ads & Organic", group: "Paid Advertising", image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=700&q=80&auto=format&fit=crop", description: "B2B lead gen campaigns, decision-maker targeting, and thought-leadership growth." },
+  { id: "native-ads", title: "Native Ads", group: "Paid Advertising", image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=700&q=80&auto=format&fit=crop", description: "Scaling discovery feeds and editorial placements profitably across open web networks." },
+  { id: "media-buying", title: "Media Buying", group: "Paid Advertising", image: "/Google%20Ads%20and%20YouTube%20Growth%20Blueprint.png", description: "Budget pacing, bidding frameworks, ROAS control, and cross-channel allocation." },
 
   // Creative & Conversion
-  { id: "ad-creatives", title: "Ad Creatives", group: "Creative & Conversion", description: "Scroll-stopping static, UGC, and video frameworks engineered to drive clicks." },
-  { id: "advertorials", title: "Advertorials", group: "Creative & Conversion", description: "Pre-sell storytelling pages that warm up cold traffic before the core offer." },
-  { id: "landing-pages", title: "Landing Pages", group: "Creative & Conversion", description: "Clear layout hierarchy, social proof placement, and speed-focused page structure." },
-  { id: "copywriting", title: "Copywriting", group: "Creative & Conversion", description: "Persuasive headlines, direct-response frameworks, and crisp messaging for any channel." },
-  { id: "conversion-optimization", title: "Conversion Optimization", group: "Creative & Conversion", description: "A/B testing hypotheses, funnel drop-off diagnostics, and checkout friction fixes." },
-  { id: "irresistible-offers", title: "Irresistible Offers", group: "Creative & Conversion", description: "Packaging, positioning, pricing tiers, and risk reversal that boost conversions." },
-  { id: "buyer-psychology", title: "Buyer Psychology", group: "Creative & Conversion", description: "Decision triggers, trust cues, and behavioral principles behind customer purchases." },
+  { id: "ad-creatives", title: "Ad Creatives", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=700&q=80&auto=format&fit=crop", description: "Scroll-stopping static, UGC, and video frameworks engineered to drive clicks." },
+  { id: "advertorials", title: "Advertorials", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=700&q=80&auto=format&fit=crop", description: "Pre-sell storytelling pages that warm up cold traffic before the core offer." },
+  { id: "landing-pages", title: "Landing Pages", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700&q=80&auto=format&fit=crop", description: "Clear layout hierarchy, social proof placement, and speed-focused page structure." },
+  { id: "copywriting", title: "Copywriting", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&q=80&auto=format&fit=crop", description: "Persuasive headlines, direct-response frameworks, and crisp messaging for any channel." },
+  { id: "conversion-optimization", title: "Conversion Optimization", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&q=80&auto=format&fit=crop", description: "A/B testing hypotheses, funnel drop-off diagnostics, and checkout friction fixes." },
+  { id: "irresistible-offers", title: "Irresistible Offers", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format&fit=crop", description: "Packaging, positioning, pricing tiers, and risk reversal that boost conversions." },
+  { id: "buyer-psychology", title: "Buyer Psychology", group: "Creative & Conversion", image: "https://images.unsplash.com/photo-1559526324-593bc073d938?w=700&q=80&auto=format&fit=crop", description: "Decision triggers, trust cues, and behavioral principles behind customer purchases." },
 
   // Growth & Content
-  { id: "content-marketing", title: "Content Marketing", group: "Growth & Content", description: "Building educational engines that attract, nurture, and convert audiences organically." },
-  { id: "social-media-influencer-marketing", title: "Social Media & Influencer Marketing", group: "Growth & Content", description: "Creator partnerships, campaign briefs, UGC pipelines, and organic community growth." },
-  { id: "seo", title: "SEO", group: "Growth & Content", description: "Keyword clustering, on-page structure, internal linking, and sustainable search growth." },
-  { id: "growth-marketing", title: "Growth Marketing", group: "Growth & Content", description: "Full-funnel experimentation loops, activation milestones, and scalable acquisition." },
-  { id: "brand-building", title: "Brand Building", group: "Growth & Content", description: "Positioning, visual identity, storytelling, and long-term customer affinity." },
-  { id: "podcasting", title: "Podcasting", group: "Growth & Content", description: "Planning, recording, repurposing clips, and growing authority through audio/video shows." },
-  { id: "lead-generation", title: "Lead Generation", group: "Growth & Content", description: "Lead magnets, capture flows, qualification funnels, and predictable pipeline building." },
-  { id: "email-sms-marketing", title: "Email & SMS Marketing", group: "Growth & Content", description: "Automated welcome flows, segmentation, campaign calendars, and deliverability basics." },
+  { id: "content-marketing", title: "Content Marketing", group: "Growth & Content", image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=700&q=80&auto=format&fit=crop", description: "Building educational engines that attract, nurture, and convert audiences organically." },
+  { id: "social-media-influencer-marketing", title: "Social Media & Influencer Marketing", group: "Growth & Content", image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=700&q=80&auto=format&fit=crop", description: "Creator partnerships, campaign briefs, UGC pipelines, and organic community growth." },
+  { id: "seo", title: "SEO", group: "Growth & Content", image: "/SEO%20Growth_%20Rank%20Higher%2C%20Get%20More%20Traffic.png", description: "Keyword clustering, on-page structure, internal linking, and sustainable search growth." },
+  { id: "growth-marketing", title: "Growth Marketing", group: "Growth & Content", image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80&auto=format&fit=crop", description: "Full-funnel experimentation loops, activation milestones, and scalable acquisition." },
+  { id: "brand-building", title: "Brand Building", group: "Growth & Content", image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=700&q=80&auto=format&fit=crop", description: "Positioning, visual identity, storytelling, and long-term customer affinity." },
+  { id: "podcasting", title: "Podcasting", group: "Growth & Content", image: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=700&q=80&auto=format&fit=crop", description: "Planning, recording, repurposing clips, and growing authority through audio/video shows." },
+  { id: "lead-generation", title: "Lead Generation", group: "Growth & Content", image: "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&q=80&auto=format&fit=crop", description: "Lead magnets, capture flows, qualification funnels, and predictable pipeline building." },
+  { id: "email-sms-marketing", title: "Email & SMS Marketing", group: "Growth & Content", image: "/Email%20%26%20SMS%20Marketing%20Banner.png", description: "Automated welcome flows, segmentation, campaign calendars, and deliverability basics." },
 
   // Business & E-commerce
-  { id: "ecommerce", title: "E-commerce", group: "Business & E-commerce", description: "Storefront merchandising, AOV optimization, and repeatable online retail growth." },
-  { id: "amazon-selling", title: "Amazon Selling", group: "Business & E-commerce", description: "Listing optimization, keyword ranking, PPC fundamentals, and inventory planning." },
-  { id: "affiliate-marketing", title: "Affiliate Marketing", group: "Business & E-commerce", description: "Traffic pairing, ethical promotion strategies, and recurring commission systems." },
-  { id: "b2b", title: "B2B", group: "Business & E-commerce", description: "Longer sales cycles, account-based outreach, positioning, and enterprise trust." },
-  { id: "business-operation", title: "Business Operation", group: "Business & E-commerce", description: "SOPs, team delegation, KPI dashboards, and lean operational systems." },
-  { id: "advertising-agencies", title: "Advertising Agencies", group: "Business & E-commerce", description: "Client onboarding, service fulfillment, reporting clarity, and agency growth." },
-  { id: "retention", title: "Retention", group: "Business & E-commerce", description: "Post-purchase experiences, win-back flows, loyalty programs, and LTV growth." },
+  { id: "ecommerce", title: "E-commerce", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=700&q=80&auto=format&fit=crop", description: "Storefront merchandising, AOV optimization, and repeatable online retail growth." },
+  { id: "amazon-selling", title: "Amazon Selling", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=700&q=80&auto=format&fit=crop", description: "Listing optimization, keyword ranking, PPC fundamentals, and inventory planning." },
+  { id: "affiliate-marketing", title: "Affiliate Marketing", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=700&q=80&auto=format&fit=crop", description: "Traffic pairing, ethical promotion strategies, and recurring commission systems." },
+  { id: "b2b", title: "B2B", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=700&q=80&auto=format&fit=crop", description: "Longer sales cycles, account-based outreach, positioning, and enterprise trust." },
+  { id: "business-operation", title: "Business Operation", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=700&q=80&auto=format&fit=crop", description: "SOPs, team delegation, KPI dashboards, and lean operational systems." },
+  { id: "advertising-agencies", title: "Advertising Agencies", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&q=80&auto=format&fit=crop", description: "Client onboarding, service fulfillment, reporting clarity, and agency growth." },
+  { id: "retention", title: "Retention", group: "Business & E-commerce", image: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=700&q=80&auto=format&fit=crop", description: "Post-purchase experiences, win-back flows, loyalty programs, and LTV growth." },
 
   // Trending & Playbooks
-  { id: "lazy-marketer", title: "Lazy Marketer", group: "Trending & Playbooks", description: "High-leverage shortcuts, templates, and simple systems that cut busywork." },
-  { id: "trending-masterclasses", title: "Trending Masterclasses", group: "Trending & Playbooks", description: "Timely deep dives into current marketing shifts, tools, and breakout strategies." },
+  { id: "lazy-marketer", title: "Lazy Marketer", group: "Trending & Playbooks", image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=700&q=80&auto=format&fit=crop", description: "High-leverage shortcuts, templates, and simple systems that cut busywork." },
+  { id: "trending-masterclasses", title: "Trending Masterclasses", group: "Trending & Playbooks", image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80&auto=format&fit=crop", description: "Timely deep dives into current marketing shifts, tools, and breakout strategies." },
 ];
 
 export const AI_SUGGESTED_PROMPTS = [
