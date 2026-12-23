@@ -12,24 +12,25 @@ import BenefitsSection from "@/components/BenefitsSection";
 import PricingSection from "@/components/PricingSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
-import FinalCta from "@/components/FinalCta";
 import Footer from "@/components/Footer";
 import NoticeModal from "@/components/NoticeModal";
+import QrPaymentModal from "@/components/QrPaymentModal";
 import VideoMorphingDock from "@/components/VideoMorphingDock";
 import SectionDivider from "@/components/SectionDivider";
 import { SAMPLE_VIDEOS } from "@/data/landingData";
 
 export default function LandingShell() {
   const [notice, setNotice] = useState(null);
+  const [paymentOpen, setPaymentOpen] = useState(false);
   const [playingVideo, setPlayingVideo] = useState(null);
 
   return (
-    <div className="relative min-h-screen bg-white text-slate-900">
+    <div className="relative min-h-screen overflow-x-clip bg-white text-slate-900">
       <Navbar onOpenNotice={setNotice} />
-      <main>
+      <main className="overflow-x-clip">
         {/* Band 1: Deep Midnight Indigo Hero + Right-to-Left Brand Logo Strip */}
         <div className="section-indigo">
-          <HeroSection />
+          <HeroSection onOpenPayment={() => setPaymentOpen(true)} />
           <BrandMarquee />
         </div>
         <SectionDivider
@@ -71,7 +72,7 @@ export default function LandingShell() {
 
         {/* Band 7: Crisp White */}
         <div className="section-white theme-light" data-gsap-reveal>
-          <PricingSection onOpenNotice={setNotice} />
+          <PricingSection onOpenPayment={() => setPaymentOpen(true)} />
         </div>
         <SectionDivider variant="curve-opacity" topColor="#ffffff" bottomColor="#f3f6ff" height={68} />
 
@@ -85,15 +86,11 @@ export default function LandingShell() {
         <div className="section-white theme-light" data-gsap-reveal>
           <FaqSection />
         </div>
-        <SectionDivider variant="curve-opacity" topColor="#ffffff" bottomColor="#0f172a" height={76} />
-
-        {/* Band 10: Deep Midnight Indigo Closing CTA */}
-        <div className="section-indigo" data-gsap-reveal>
-          <FinalCta />
-        </div>
+        <SectionDivider variant="curve-opacity" topColor="#ffffff" bottomColor="#0e162e" height={76} />
       </main>
       <Footer onOpenNotice={setNotice} />
       <NoticeModal notice={notice} onClose={() => setNotice(null)} />
+      <QrPaymentModal isOpen={paymentOpen} onClose={() => setPaymentOpen(false)} />
       <VideoMorphingDock
         video={playingVideo}
         allVideos={SAMPLE_VIDEOS}

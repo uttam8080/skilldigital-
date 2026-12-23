@@ -6,6 +6,7 @@
   html {
     background-color: #ffffff;
     color: #0f172a;
+    overflow-x: clip;
   }
 
   html.lenis,
@@ -22,7 +23,8 @@
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
     background-color: #ffffff;
   }
 
@@ -52,6 +54,11 @@
 
   .section-soft-sky {
     background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 55%, #eef8ff 100%);
+    color: #0f172a;
+  }
+
+  .section-soft-lavender {
+    background: linear-gradient(180deg, #faf5ff 0%, #f3e8ff 55%, #f5f3ff 100%);
     color: #0f172a;
   }
 

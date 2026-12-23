@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Lock, ShieldCheck, Sparkles } from "lucide-react";
 import { BRAND, PRICING_FEATURES } from "@/data/landingData";
 
-export default function PricingSection({ onOpenNotice }) {
+export default function PricingSection({ onOpenPayment }) {
   return (
     <section id="pricing" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -71,13 +71,7 @@ export default function PricingSection({ onOpenNotice }) {
               type="button"
               whileHover={{ scale: 1.015 }}
               whileTap={{ scale: 0.985 }}
-              onClick={() =>
-                onOpenNotice?.({
-                  title: "Razorpay Checkout — Stage 6",
-                  message:
-                    "Real Razorpay order creation, backend HMAC signature verification, PostgreSQL transaction storage, and automatic access granting will be wired in Stage 6. No payment is simulated here.",
-                })
-              }
+              onClick={() => onOpenPayment?.()}
               className="group mt-8 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 via-blue-600 to-cyan-500 px-8 py-4 text-base font-semibold text-white shadow-[0_14px_40px_-14px_rgba(99,102,241,0.85)] transition hover:brightness-110"
             >
               Unlock All Videos — {BRAND.price}

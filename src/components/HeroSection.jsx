@@ -34,7 +34,7 @@ const PARTICLES = [
   { top: "48%", left: "72%", size: "h-1.5 w-1.5", color: "bg-indigo-400/45", duration: 6.5 },
 ];
 
-export default function HeroSection() {
+export default function HeroSection({ onOpenPayment }) {
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -109,14 +109,18 @@ export default function HeroSection() {
               transition={{ duration: 0.5, delay: 0.24 }}
               className="mt-5 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
             >
-              <div className="group flex cursor-pointer items-baseline gap-2.5 rounded-2xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-violet-300/70 hover:bg-gradient-to-r hover:from-violet-600/90 hover:via-blue-600/85 hover:to-cyan-500/85 hover:shadow-[0_10px_30px_-8px_rgba(139,92,246,0.75)]">
+              <button
+                type="button"
+                onClick={() => onOpenPayment?.()}
+                className="group flex cursor-pointer items-baseline gap-2.5 rounded-2xl border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 backdrop-blur-md transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-violet-300/70 hover:bg-gradient-to-r hover:from-violet-600/90 hover:via-blue-600/85 hover:to-cyan-500/85 hover:shadow-[0_10px_30px_-8px_rgba(139,92,246,0.75)] focus:outline-none focus:ring-2 focus:ring-cyan-400/60"
+              >
                 <span className="font-display text-xl font-normal text-emerald-200 transition-colors duration-300 group-hover:text-white sm:text-2xl">
                   {BRAND.price}
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 transition-colors duration-300 group-hover:text-cyan-100">
                   One-time payment
                 </span>
-              </div>
+              </button>
               <div className="flex items-center gap-2 text-xs text-slate-300 sm:text-sm">
                 <ShieldCheck className="h-4 w-4 text-emerald-400" />
                 <span>

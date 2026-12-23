@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Clock,
   CreditCard,
@@ -12,6 +14,8 @@ import {
 } from "lucide-react";
 import { BENEFITS, BRAND, CATEGORIES } from "@/data/landingData";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const ICON_MAP = {
   Layers,
   Target,
@@ -21,38 +25,68 @@ const ICON_MAP = {
   RefreshCw,
 };
 
-function AnimatedNumber({ target, prefix = "", suffix = "" }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const [value, setValue] = useState(0);
+export default function BenefitsSection() {
+  const statsRef = useRef(null);
+  const [counts, setCounts] = useState({
+    categories: CATEGORIES.length,
+    price: BRAND.priceNumber,
+    monthly: 0,
+    hours: 24,
+  });
 
   useEffect(() => {
-    if (!inView) return;
-    const duration = 900;
-    const start = performance.now();
-    let frame;
-    const tick = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(eased * target));
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [inView, target]);
+    const prefersReduced = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    )?.matches;
+    if (prefersReduced || !statsRef.current) return undefined;
 
-  return (
-    <span ref={ref}>
-      {prefix}
-      {value}
-      {suffix}
-    </span>
-  );
-}
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".benefit-stat-card");
+      gsap.fromTo(
+        cards,
+        { y: 36, opacity: 0, scale: 0.92 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: statsRef.current,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
 
-export default function BenefitsSection() {
+      const tracker = { categories: 0, price: 0, monthly: 999, hours: 0 };
+      gsap.to(tracker, {
+        categories: CATEGORIES.length,
+        price: BRAND.priceNumber,
+        monthly: 0,
+        hours: 24,
+        duration: 1.2,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: statsRef.current,
+          start: "top 88%",
+          toggleActions: "play none none reverse",
+        },
+        onUpdate: () => {
+          setCounts({
+            categories: Math.round(tracker.categories),
+            price: Math.round(tracker.price),
+            monthly: Math.round(tracker.monthly),
+            hours: Math.round(tracker.hours),
+          });
+        },
+      });
+    }, statsRef);
+
+    return () => ctx.revert();
+  }, []);
   return (
     <section id="benefits" className="relative py-20 sm:py-28">
       <div className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[380px] -translate-y-1/2 bg-gradient-to-r from-violet-600/8 via-blue-600/8 to-cyan-500/8 blur-3xl" />
@@ -75,45 +109,44 @@ export default function BenefitsSection() {
           </p>
         </motion.div>
 
-        {/* Truthful product counters (only real offer specs, no invented user stats) */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+        {/* Truthful product counters animated on scroll via GSAP */}
+        <div
+          ref={statsRef}
           className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4"
         >
-          <div className="glass-card rounded-2xl p-5 text-center">
-            <div className="font-display text-3xl font-bold text-white">
-              <AnimatedNumber target={CATEGORIES.length} />
+          <div className="benefit-stat-card glass-card rounded-2xl p-5 text-center">
+            <div className="font-display text-3xl font-bold text-white tabular-nums">
+              {counts.categories}
             </div>
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
               Core Categories
             </p>
           </div>
-          <div className="glass-card rounded-2xl p-5 text-center">
-            <div className="font-display text-3xl font-bold text-cyan-300">
-              <AnimatedNumber target={BRAND.priceNumber} prefix="₹" />
+          <div className="benefit-stat-card glass-card rounded-2xl p-5 text-center">
+            <div className="font-display text-3xl font-bold text-cyan-300 tabular-nums">
+              ₹{counts.price}
             </div>
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
               One-Time Price
             </p>
           </div>
-          <div className="glass-card rounded-2xl p-5 text-center">
-            <div className="font-display text-3xl font-bold text-violet-300">
-              <AnimatedNumber target={0} prefix="₹" />
+          <div className="benefit-stat-card glass-card rounded-2xl p-5 text-center">
+            <div className="font-display text-3xl font-bold text-violet-300 tabular-nums">
+              ₹{counts.monthly}
             </div>
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
               Monthly Subscription
             </p>
           </div>
-          <div className="glass-card rounded-2xl p-5 text-center">
-            <div className="font-display text-3xl font-bold text-blue-300">24/7</div>
+          <div className="benefit-stat-card glass-card rounded-2xl p-5 text-center">
+            <div className="font-display text-3xl font-bold text-blue-300 tabular-nums">
+              {counts.hours}/7
+            </div>
             <p className="mt-1 text-xs font-medium uppercase tracking-wider text-slate-400">
               Self-Paced Access
             </p>
           </div>
-        </motion.div>
+        </div>
 
         {/* Benefits Grid */}
         <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
