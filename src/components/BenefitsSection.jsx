@@ -61,14 +61,14 @@ export default function BenefitsSection() {
         }
       );
 
-      const tracker = { categories: 0, price: 0, monthly: 999, hours: 0 };
+      const tracker = { categories: 1, price: 1, monthly: 999, hours: 1 };
       gsap.to(tracker, {
         categories: CATEGORIES.length,
         price: BRAND.priceNumber,
         monthly: 0,
         hours: 24,
-        duration: 1.2,
-        ease: "power2.out",
+        duration: 0.85,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: statsRef.current,
           start: "top 88%",

@@ -62,6 +62,11 @@
     color: #0f172a;
   }
 
+  .section-deep-teal {
+    background: #070040;
+    color: #f8fafc;
+  }
+
   .section-royal-blue {
     background: linear-gradient(180deg, #0c2152 0%, #143780 52%, #0d255b 100%);
     color: #f8fafc;

@@ -56,13 +56,13 @@ export default function LandingShell() {
         <div className="section-soft-indigo theme-light" data-gsap-reveal>
           <VideoCatalogGrid onPlayVideo={setPlayingVideo} />
         </div>
-        <SectionDivider variant="tilt-reverse" topColor="#f0f4ff" bottomColor="#ffffff" height={58} />
+        <SectionDivider variant="tilt-reverse" topColor="#f0f4ff" bottomColor="#070040" height={58} />
 
-        {/* Band 5: Crisp White (blends cleanly with portrait photos) */}
-        <div className="section-white theme-light" data-gsap-reveal>
+        {/* Band 5: Deep Royal Indigo (#070040) */}
+        <div className="section-deep-teal" data-gsap-reveal>
           <RotatingCards />
         </div>
-        <SectionDivider variant="curve-opacity" topColor="#ffffff" bottomColor="#f0f9ff" height={68} />
+        <SectionDivider variant="curve-opacity" topColor="#070040" bottomColor="#f0f9ff" height={68} />
 
         {/* Band 6: Soft Sky Blue */}
         <div className="section-soft-sky theme-light" data-gsap-reveal>

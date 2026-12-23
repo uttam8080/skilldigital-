@@ -273,7 +273,7 @@ export default function RotatingCards({
                     top: `${anchorY}px`,
                     transform: "translate(-50%, -50%)",
                   }}
-                  className="absolute block h-2.5 w-2.5 rounded-full bg-indigo-600 shadow-[0_0_10px_rgba(79,70,229,0.65)]"
+                  className="absolute block h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.75)]"
                 />
 
                 {/* Vertical connector line dropping from the dot */}
@@ -288,10 +288,10 @@ export default function RotatingCards({
                     transformOrigin: "top center",
                     transform: "translateX(-50%)",
                   }}
-                  className="absolute block h-7 w-[1.5px] bg-gradient-to-b from-indigo-600 to-indigo-300 sm:h-9"
+                  className="absolute block h-7 w-[1.5px] bg-gradient-to-b from-cyan-300 to-teal-300/30 sm:h-9"
                 />
 
-                {/* Pure box-free text sitting strictly in the open white space of the arch */}
+                {/* Pure box-free text sitting strictly in the open space of the arch */}
                 <motion.div
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -304,10 +304,10 @@ export default function RotatingCards({
                   }}
                   className="absolute text-center"
                 >
-                  <p className="whitespace-nowrap font-display text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl">
+                  <p className="whitespace-nowrap font-display text-xl font-extrabold leading-tight tracking-tight text-white sm:text-2xl">
                     {ringItems[hoveredIdx].name}
                   </p>
-                  <p className="mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-indigo-600 sm:text-xs">
+                  <p className="mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300 sm:text-xs">
                     {ringItems[hoveredIdx].role}
                   </p>
                 </motion.div>

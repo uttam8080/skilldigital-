@@ -17,6 +17,8 @@ export default function SmoothScrollProvider({ children }) {
       return undefined;
     }
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     // Initialize Lenis silky inertia smooth scroll synced to GSAP ticker
     const lenis = new Lenis({
       lerp: 0.08,
@@ -62,16 +64,16 @@ export default function SmoothScrollProvider({ children }) {
         const inner = section.firstElementChild || section;
         gsap.fromTo(
           inner,
-          { y: 40, opacity: 0.2 },
+          { y: 32, opacity: 0.35 },
           {
             y: 0,
             opacity: 1,
             ease: "power2.out",
             scrollTrigger: {
               trigger: section,
-              start: "top 95%",
-              end: "top 52%",
-              scrub: 0.65,
+              start: "top 98%",
+              end: "top 62%",
+              scrub: 0.5,
             },
           }
         );
@@ -82,7 +84,7 @@ export default function SmoothScrollProvider({ children }) {
           gsap.fromTo(
             heading,
             {
-              x: 64,
+              x: 44,
               opacity: 0,
               clipPath: "inset(0% 0% 0% 100%)",
             },
@@ -90,12 +92,12 @@ export default function SmoothScrollProvider({ children }) {
               x: 0,
               opacity: 1,
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: 0.9,
+              duration: 0.75,
               ease: "power3.out",
               scrollTrigger: {
                 trigger: heading,
-                start: "top 90%",
-                toggleActions: "play none none reverse",
+                start: "top 94%",
+                once: true,
               },
             }
           );
@@ -105,7 +107,7 @@ export default function SmoothScrollProvider({ children }) {
             gsap.fromTo(
               subtitle,
               {
-                x: 42,
+                x: 28,
                 opacity: 0,
                 clipPath: "inset(0% 0% 0% 100%)",
               },
@@ -113,13 +115,13 @@ export default function SmoothScrollProvider({ children }) {
                 x: 0,
                 opacity: 1,
                 clipPath: "inset(0% 0% 0% 0%)",
-                duration: 0.85,
-                delay: 0.12,
+                duration: 0.7,
+                delay: 0.1,
                 ease: "power3.out",
                 scrollTrigger: {
                   trigger: heading,
-                  start: "top 90%",
-                  toggleActions: "play none none reverse",
+                  start: "top 94%",
+                  once: true,
                 },
               }
             );
@@ -167,9 +169,11 @@ export default function SmoothScrollProvider({ children }) {
 
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
+    window.addEventListener("resize", onLoad);
 
     return () => {
       window.removeEventListener("load", onLoad);
+      window.removeEventListener("resize", onLoad);
       document.removeEventListener("click", handleAnchorClick);
       ctx.revert();
       gsap.ticker.remove(onTick);
